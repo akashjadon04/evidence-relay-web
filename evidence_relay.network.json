@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "description": "Evidence Relay procurement review network",
+    "sample_queries": [
+      "Compare Atlas and Brio",
+      "Prepare a packet for the current shortlist"
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "tools": [
+    {
+      "name": "review_lead",
+      "function": {
+        "description": "Coordinate evidence reviews"
+      },
+      "instructions": "Coordinate the evidence analyst and packet editor. Use only tool results for claims. Explain documented gaps and ask before changing the shortlist or preparing a packet. Never claim an external approval or submission.",
+      "tools": [
+        "evidence_analyst",
+        "packet_editor"
+      ]
+    },
+    {
+      "name": "evidence_analyst",
+      "function": {
+        "description": "Inspect and compare evidence"
+      },
+      "instructions": "Read the evidence and compare the requested IDs. Cite document IDs and distinguish verified, missing and unverified.",
+      "tools": [
+        "website_read_evidence",
+        "website_compare_vendors",
+        "website_select_vendors"
+      ]
+    },
+    {
+      "name": "packet_editor",
+      "function": {
+        "description": "Prepare local review packets"
+      },
+      "instructions": "Read the current shortlist. Prepare a packet only when requested. Report the local result and unresolved questions.",
+      "tools": [
+        "website_read_evidence",
+        "website_stage_packet"
+      ]
+    },
+    {
+      "name": "website_read_evidence",
+      "toolbox": "website_read_evidence"
+    },
+    {
+      "name": "website_compare_vendors",
+      "toolbox": "website_compare_vendors"
+    },
+    {
+      "name": "website_select_vendors",
+      "toolbox": "website_select_vendors"
+    },
+    {
+      "name": "website_stage_packet",
+      "toolbox": "website_stage_packet"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "brand": "Evidence Relay",
+  "networks": [
+    {
+      "name": "evidence_relay",
+      "front_man": "review_lead",
+      "hocon": "./evidence_relay.network.json",
+      "description": "Compare documented supplier claims and prepare a local review packet."
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "website_read_evidence",
+      "website_compare_vendors",
+      "website_select_vendors",
+      "website_stage_packet"
+    ]
+  }
+}
