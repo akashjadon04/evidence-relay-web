@@ -1,0 +1,19 @@
+{
+  "automatedTests": {"passed": 5, "failed": 0},
+  "browser": {
+    "manualDesktop": "passed",
+    "manualMobile": "passed",
+    "mockToolRouting": "read and specialist delegation succeeded; invalid model tool arguments were rejected",
+    "localModelInference": {
+      "provider": "local OpenAI-compatible server",
+      "readEvidence": "succeeded",
+      "checkedResult": "Atlas Flow R4, AF-30, unverified",
+      "elapsedMs": 25136
+    }
+  },
+  "limitations": [
+    "The hosted site requires a visitor-supplied model connection for agent inference.",
+    "Hosted provider inference was not tested.",
+    "Supplier records are fictional."
+  ]
+}

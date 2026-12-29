@@ -19,7 +19,7 @@ The public entry point is `agent-manifest.json`. The resolved graph in `evidence
 
 ## Validation and limits
 
-The test suite checks weighted scoring, invalid selection handling and packet construction. The network is validated using the included runtime kernel. The example records are fictional and scores describe document coverage only. The workspace does not verify real vendor documents. A model provider and valid key are required for live model inference.
+Five automated tests check weighted scoring, invalid selection handling, packet construction, network validation and action availability. A browser run against a local OpenAI-compatible model executed the read-evidence action and returned the unverified Atlas accessibility item with its document ID. The manual interface was also checked on desktop and mobile. Provider behavior can vary. The example records are fictional and scores describe document coverage only. The workspace does not verify real vendor documents. A model provider and valid key are required for live model inference.
 
 ## Attribution
 
