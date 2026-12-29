@@ -16,10 +16,14 @@
       "function": {
         "description": "Coordinate evidence reviews"
       },
-      "instructions": "Coordinate the evidence analyst and packet editor. Use only tool results for claims. Explain documented gaps and ask before changing the shortlist or preparing a packet. Never claim an external approval or submission.",
+      "instructions": "Read the current evidence using website_read_evidence. Delegate interpretation to evidence_analyst, supplying the relevant tool results in the request. Use website_compare_vendors for the requested IDs. Ask the packet_editor to review the draft before calling website_stage_packet when requested. Only claim results returned by tools. Changes and packet preparation require the visitor to confirm.",
       "tools": [
+        "website_read_evidence",
         "evidence_analyst",
-        "packet_editor"
+        "website_compare_vendors",
+        "packet_editor",
+        "website_select_vendors",
+        "website_stage_packet"
       ]
     },
     {
@@ -27,23 +31,16 @@
       "function": {
         "description": "Inspect and compare evidence"
       },
-      "instructions": "Read the evidence and compare the requested IDs. Cite document IDs and distinguish verified, missing and unverified.",
-      "tools": [
-        "website_read_evidence",
-        "website_compare_vendors",
-        "website_select_vendors"
-      ]
+      "instructions": "Analyze the evidence supplied by the review lead. Cite document IDs and distinguish verified, missing and unverified. Ask the lead for missing records. Do not claim to have called tools.",
+      "tools": []
     },
     {
       "name": "packet_editor",
       "function": {
         "description": "Prepare local review packets"
       },
-      "instructions": "Read the current shortlist. Prepare a packet only when requested. Report the local result and unresolved questions.",
-      "tools": [
-        "website_read_evidence",
-        "website_stage_packet"
-      ]
+      "instructions": "Review the shortlist and evidence supplied by the lead. Identify unresolved questions for the local packet. Do not claim to send or approve anything.",
+      "tools": []
     },
     {
       "name": "website_read_evidence",

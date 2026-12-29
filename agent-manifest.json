@@ -29,10 +29,10 @@
     "version": 1,
     "module": "./site-actions.js",
     "agentTools": [
-      "website_read_evidence",
-      "website_compare_vendors",
-      "website_select_vendors",
-      "website_stage_packet"
+      "read_evidence",
+      "compare_vendors",
+      "select_vendors",
+      "stage_packet"
     ]
   }
 }

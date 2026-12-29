@@ -8,5 +8,17 @@ test("network validates and declares registered actions",()=>{
  assert.deepEqual(validateNetwork(new AgentNetwork(graph,"evidence_relay")).errors,[]);
  const manifest=JSON.parse(fs.readFileSync(new URL("../agent-manifest.json",import.meta.url)));
  const registered=[];registerActions({register:a=>registered.push(a.name)});
- assert.deepEqual(manifest.actions.agentTools,registered.map(n=>"website_"+n));
+ assert.deepEqual(manifest.actions.agentTools,registered);
+});
+import {ActionRegistry} from "../runtime/actions.js";
+import {websiteToolRefusal} from "../runtime/runner.js";
+test("published actions are callable by the top-level network",()=>{
+ const manifest=JSON.parse(fs.readFileSync(new URL("../agent-manifest.json",import.meta.url)));
+ const registry=new ActionRegistry({base:"https://example.com",network:"evidence_relay"});
+ const entries=[];registerActions({register:a=>entries.push(a)});
+ for(const a of entries){
+  const action={...a,availability:"local-only"};
+  assert.equal(websiteToolRefusal({manifest,isTop:true},action),"");
+  assert.match(websiteToolRefusal({manifest,isTop:false},action),/partner/);
+ }
 });
